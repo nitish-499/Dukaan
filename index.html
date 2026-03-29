@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Deals - Expert Appliances</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0d2345;
+            --orange: #f57c00;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --green: #25d366;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+
+        body.modal-open { overflow: hidden; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- Header --- */
+        .hero {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .hero h1 { font-size: 32px; margin: 0; text-transform: uppercase; }
+        .hero span { color: var(--orange); }
+
+        /* --- Product Cards --- */
+        .product-section {
+            padding: 50px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            padding-bottom: 25px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 180px; object-fit: contain; margin-top: 20px; }
+        .card h3 { margin: 15px 0 20px 0; color: var(--navy); }
+
+        .btn-order {
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- MODAL GENERAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            overflow-y: auto;
+            padding: 20px 0;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 15px; top: 10px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #333;
+            z-index: 10;
+        }
+
+        /* --- Description Page Styles --- */
+        #descImg { width: 100%; max-height: 250px; object-fit: contain; margin-bottom: 15px; }
+        .desc-text { text-align: left; line-height: 1.6; margin-bottom: 20px; }
+        .desc-text ul { padding-left: 20px; }
+        .desc-text li { margin-bottom: 8px; }
+
+        /* --- Form Styles --- */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        .form-group input {
+            width: 100%; padding: 12px;
+            border: 1px solid #ccc; border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            background: var(--green);
+            color: white; width: 100%; padding: 14px;
+            border: none; border-radius: 6px;
+            font-weight: bold; cursor: pointer; font-size: 16px;
+        }
+
+        /* WhatsApp Order Button in Description */
+        .next-btn {
+            background: var(--navy);
+            color: white; width: 100%; padding: 14px;
+            border: none; border-radius: 6px;
+            font-weight: bold; cursor: pointer; font-size: 16px;
+            transition: 0.3s;
+        }
+        .next-btn:hover { background: #1a3a6b; }
+
+        .about-us { background: var(--navy); color: white; padding: 60px 0; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <p style="margin:0; opacity: 0.8;">EXPERTS</p>
+            <h1>Quality <span>Kitchen Appliances</span></h1>
+        </div>
+    </header>
+
+    <section class="container product-section">
+        <div class="card" onclick="openDescModal('Digital Air Fryer')">
+            <img src="air.jpg" alt="Air Fryer">
+            <h3>Digital Air Fryer</h3>
+            <button class="btn-order">View Details</button>
+        </div>
+        <div class="card" onclick="openDescModal('Induction Cooktop')">
+            <img src="induction.jpg" alt="Induction">
+            <h3>Induction Cooktop</h3>
+            <button class="btn-order">View Details</button>
+        </div>
+        <div class="card" onclick="openDescModal('Electric Kettle')">
+            <img src="kettle.jpg" alt="Kettle">
+            <h3>Electric Kettle</h3>
+            <button class="btn-order">View Details</button>
+        </div>
+        <div class="card" onclick="openDescModal('Electric Rice Cooker')">
+            <img src="rice.jpg" alt="Rice Cooker">
+            <h3>Electric Rice Cooker</h3>
+            <button class="btn-order">View Details</button>
+        </div>
+        <div class="card" onclick="openDescModal('Mixer Grinder')">
+            <img src="mix.jpg" alt="Mixer Grinder">
+            <h3>Mixer Grinder</h3>
+            <button class="btn-order">View Details</button>
+        </div>
+        <div class="card" onclick="openDescModal('Sandwich Maker')">
+            <img src="sandwich.jpg" alt="Sandwich Maker">
+            <h3>Sandwich Maker</h3>
+            <button class="btn-order">View Details</button>
+        </div>
+    </section>
+
+    <div id="descModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAllModals()">&times;</span>
+            <img id="descImg" src="" alt="Product Image">
+            <h2 id="descTitle" style="color:var(--navy); margin-top:0;"></h2>
+            <div id="descContent" class="desc-text"></div>
+            <button class="next-btn" onclick="goToOrderForm()">Order on WhatsApp - Fill Details</button>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAllModals()">&times;</span>
+            <h2 style="margin-top:0; color:var(--navy);">Delivery Details</h2>
+            <form id="detailsForm">
+                <input type="hidden" id="selectedProduct">
+                <div class="form-group">
+                    <label>Naam (Full Name)</label>
+                    <input type="text" id="custName" required placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="custMobile" required placeholder="Enter mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Full Address</label>
+                    <input type="text" id="custAddress" required placeholder="House No / Street Name">
+                </div>
+                <div class="form-group">
+                    <label>Area</label>
+                    <input type="text" id="custArea" required placeholder="Colony / Sector">
+                </div>
+                <div class="form-group">
+                    <label>Landmark</label>
+                    <input type="text" id="custLandmark" placeholder="Nearby famous place">
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="custCity" required placeholder="Enter city name">
+                </div>
+                <button type="submit" class="submit-btn">Confirm Order on WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="about-us">
+        <div class="container">
+            <h2>Execucor Trusted Limited</h2>
+            <p>Quality Products | Doorstep Delivery</p>
+        </div>
+    </section>
+
+    <script>
+        const descModal = document.getElementById("descModal");
+        const orderModal = document.getElementById("orderModal");
+
+        const productData = {
+            "Digital Air Fryer": {
+                img: "air.jpg",
+                desc: "<ul><li>4L Capacity - Perfect for families</li><li>Digital touch control panel</li><li>80% less oil for healthy cooking</li><li>Adjustable temperature & timer</li></ul>"
+            },
+            "Induction Cooktop": {
+                img: "induction.jpg",
+                desc: "<ul><li>2000W Fast heating</li><li>Pre-set Indian menu options</li><li>Auto-shutoff safety feature</li><li>Easy to clean glass top</li></ul>"
+            },
+            "Electric Kettle": {
+                img: "kettle.jpg",
+                desc: "<ul><li>1.5L Stainless Steel body</li><li>Auto cut-off feature</li><li>360-degree swivel base</li><li>Boils water in minutes</li></ul>"
+            },
+            "Electric Rice Cooker": {
+                img: "rice.jpg",
+                desc: "<ul><li>Automatic cooking and warming</li><li>Cool-touch handles</li><li>Includes measuring cup and spatula</li><li>Durable non-stick inner pot</li></ul>"
+            },
+            "Mixer Grinder": {
+                img: "mix.jpg",
+                desc: "<ul><li>500W High-performance motor</li><li>3 Stainless steel jars</li><li>Overload protection</li><li>Easy-grip handles</li></ul>"
+            },
+            "Sandwich Maker": {
+                img: "sandwich.jpg",
+                desc: "<ul><li>Non-stick coating plates</li><li>Power & Ready indicators</li><li>Heat resistant handle</li><li>Compact vertical storage</li></ul>"
+            }
+        };
+
+        function openDescModal(productName) {
+            const data = productData[productName];
+            document.getElementById("descTitle").innerText = productName;
+            document.getElementById("descImg").src = data.img;
+            document.getElementById("descContent").innerHTML = data.desc;
+            document.getElementById("selectedProduct").value = productName;
+            descModal.style.display = "flex";
+            document.body.classList.add("modal-open");
+        }
+
+        function goToOrderForm() {
+            descModal.style.display = "none";
+            orderModal.style.display = "flex";
+        }
+
+        function closeAllModals() {
+            descModal.style.display = "none";
+            orderModal.style.display = "none";
+            document.body.classList.remove("modal-open");
+        }
+
+        window.onclick = function(event) {
+            if (event.target == descModal || event.target == orderModal) { closeAllModals(); }
+        }
+
+        document.getElementById("detailsForm").onsubmit = function(e) {
+            e.preventDefault();
+            const product = document.getElementById("selectedProduct").value;
+            const name = document.getElementById("custName").value;
+            const mobile = document.getElementById("custMobile").value;
+            const address = document.getElementById("custAddress").value;
+            const area = document.getElementById("custArea").value;
+            const landmark = document.getElementById("custLandmark").value || "N/A";
+            const city = document.getElementById("custCity").value;
+
+            const whatsappNumber = "917440470503";
+            const message = `*NEW ORDER*%0A--------------------------%0A*Product:* ${product}%0A*Name:* ${name}%0A*Mobile:* ${mobile}%0A*Address:* ${address}%0A*Area:* ${area}%0A*Landmark:* ${landmark}%0A*City:* ${city}%0A--------------------------`;
+
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+            closeAllModals();
+        };
+    </script>
+</body>
+</html>
